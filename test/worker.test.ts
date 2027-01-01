@@ -217,6 +217,19 @@ describe('Worker fetch handler', () => {
       }
     })
 
+    it('uses the layout default when langs_count is not a number', async () => {
+      for (const query of ['', '&langs_count=', '&langs_count=abc']) {
+        const response = await worker.fetch(
+          createRequest(`/api/top-langs?username=test&layout=compact${query}`),
+          env,
+          createCtx(),
+        )
+        const body = await response.text()
+        expect(body).toContain('JavaScript 71.43%')
+        expect(body).toContain('CSS 28.57%')
+      }
+    })
+
     it('renders error for invalid locale', async () => {
       const response = await worker.fetch(
         createRequest('/api/top-langs?username=test&locale=zz-ZZ'),

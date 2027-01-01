@@ -242,7 +242,7 @@ const handleTopLanguagesRoute = async (url: URL, env: Env): Promise<Response> =>
       bg_color: params.bg_color,
       theme: params.theme,
       layout: params.layout as 'compact' | 'normal' | 'donut' | 'donut-vertical' | 'pie' | undefined,
-      langs_count: parseInt(params.langs_count, 10),
+      langs_count: parseInt(params.langs_count, 10) || undefined,
       border_radius: params.border_radius,
       border_color: params.border_color,
       locale: params.locale ? params.locale.toLowerCase() : null,
